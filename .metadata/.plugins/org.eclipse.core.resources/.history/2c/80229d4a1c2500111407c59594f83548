@@ -1,0 +1,35 @@
+package com.founderlink.authservice.dto;
+
+import java.time.LocalDate;
+
+import org.springframework.stereotype.Component;
+
+import com.founderlink.authservice.entity.User;
+
+@Component
+public class UserMapper {
+	public User toEntity(UserRequest request) {
+		User user = new User();
+		user.setName(request.getName());
+		user.setEmail(request.getEmail());
+		user.setSkills(request.getSkills());
+		user.setExperience(request.getExperience());
+		user.setBio(request.getBio());
+		user.setPortfolioLinks(request.getPortfolioLinks());
+		return user;
+	}
+	
+	public UserResponse toDTO(User user) {
+		UserResponse response = new UserResponse();
+		response.setId(user.getUserId());
+		response.setName(user.getName());
+		response.setEmail(user.getEmail());
+		response.setSkills(user.getSkills());
+		response.setExperience(user.getExperience());
+		response.setBio(user.getBio());
+		response.setPortfolioLinks(user.getPortfolioLinks());
+		response.setCreatedAt(LocalDate.now());
+		return response;
+	}
+	
+}

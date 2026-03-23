@@ -1,0 +1,16 @@
+package com.founderlink.authservice.service;
+
+import org.springframework.stereotype.Service;
+
+import com.founderlink.authservice.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public interface UserService {
+	
+	private final UserRepository userRepository;
+	
+	
+}

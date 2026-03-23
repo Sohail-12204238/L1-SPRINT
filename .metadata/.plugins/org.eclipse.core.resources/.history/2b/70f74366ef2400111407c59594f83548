@@ -1,0 +1,20 @@
+package com.founderlink.authservice.dto;
+
+import org.springframework.stereotype.Component;
+
+import com.founderlink.authservice.entity.User;
+
+@Component
+public class UserMapper {
+	public User toDTO(UserRequest request) {
+		User user = new User();
+		request.getName();
+		request.getEmail();
+		request.getSkills();
+		request.getExperience();
+		request.getBio();
+		request.getPortfolioLinks();
+		return user;
+	}
+	
+}

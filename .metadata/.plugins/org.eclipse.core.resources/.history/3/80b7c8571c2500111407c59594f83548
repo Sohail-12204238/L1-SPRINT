@@ -1,0 +1,16 @@
+package com.founderlink.userservice.service;
+
+import org.springframework.stereotype.Service;
+
+import com.founderlink.authservice.dto.UserRequest;
+import com.founderlink.authservice.dto.UserResponse;
+
+@Service
+public interface UserService {
+	
+	UserResponse createProfile(UserRequest request);
+	UserResponse updateProfile(UserRequest request);
+	UserResponse viewProfile(Long id);
+	
+	
+}

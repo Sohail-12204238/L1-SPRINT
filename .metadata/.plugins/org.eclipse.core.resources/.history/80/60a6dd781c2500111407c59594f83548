@@ -1,0 +1,32 @@
+package com.founderlink.userservice.service;
+
+import com.founderlink.userservice.dto.UserMapper;
+import com.founderlink.userservice.dto.UserRequest;
+import com.founderlink.userservice.dto.UserResponse;
+import com.founderlink.userservice.exception.UserNotFoundException;
+import com.founderlink.userservice.repository.UserRepository;
+
+public class UserServiceImpl implements UserService{
+	private final UserRepository userRepository;
+	private final UserMapper userMapper;
+	public UserServiceImpl(UserRepository userRepository, UserMapper userMapper) {
+		this.userRepository = userRepository;
+		this.userMapper = userMapper;
+	}
+	
+	@Override
+	public UserResponse createProfile(UserRequest request) {
+		return userMapper.toDTO(userRepository.save(userMapper.toEntity(request)));
+	}
+	@Override
+	public UserResponse updateProfile(UserRequest request) {
+		return userMapper.toDTO(userRepository.save(userMapper.toEntity(request)));
+	}
+	@Override
+	public UserResponse viewProfile(Long id) {
+		return userMapper.toDTO(userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("User Not Found")));
+	}
+	
+	
+	
+}

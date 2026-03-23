@@ -1,0 +1,14 @@
+package com.founderlink.authservice.dto;
+
+import java.time.LocalDate;
+
+public class UserResponse {
+	private Long id;
+	private String name;
+	private String email;
+	private String skills;
+	private String experience;
+	private String bio;
+	private String portfolioLinks;
+	private LocalDate createdAt;
+}
