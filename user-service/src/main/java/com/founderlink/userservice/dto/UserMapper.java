@@ -10,11 +10,11 @@ public class UserMapper {
 	public User toEntity(UserRequest request) {
 		User user = new User();
 		user.setName(request.getName());
-		user.setEmail(request.getEmail());
 		user.setSkills(request.getSkills());
 		user.setExperience(request.getExperience());
 		user.setBio(request.getBio());
 		user.setPortfolioLinks(request.getPortfolioLinks());
+		user.setRole(request.getRole());
 		return user;
 	}
 	
@@ -27,7 +27,7 @@ public class UserMapper {
 		response.setExperience(user.getExperience());
 		response.setBio(user.getBio());
 		response.setPortfolioLinks(user.getPortfolioLinks());
-		response.setCreatedAt(user.getCreatedAt().toLocalDate());
+		response.setCreatedAt(user.getCreatedAt().now());
 		return response;
 	}
 	

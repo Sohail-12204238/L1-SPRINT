@@ -28,7 +28,7 @@ public class StartupMapper {
 				.solution(startup.getSolution())
 				.fundingGoal(startup.getFundingGoal())
 				.stage(startup.getStage())
-				.founderId(startup.getFounderId())
+				.founderEmail(startup.getFounderEmail())
 				.build();
 	}
 }

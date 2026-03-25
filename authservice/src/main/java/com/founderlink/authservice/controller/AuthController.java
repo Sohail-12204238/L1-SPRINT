@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.founderlink.authservice.dto.AuthRequest;
 import com.founderlink.authservice.dto.AuthResponse;
 import com.founderlink.authservice.dto.RegisterRequest;
+import com.founderlink.authservice.entity.User;
+import com.founderlink.authservice.repository.UserRepository;
 import com.founderlink.authservice.service.AuthService;
 
 import lombok.RequiredArgsConstructor;

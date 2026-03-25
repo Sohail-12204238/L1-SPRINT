@@ -3,6 +3,7 @@ package com.founderlink.startupservice.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +17,8 @@ import com.founderlink.startupservice.dto.StartupRequest;
 import com.founderlink.startupservice.dto.StartupResponse;
 import com.founderlink.startupservice.service.StartupService;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @RestController
 @RequestMapping("/startups")
 public class StartupController {
@@ -24,13 +27,16 @@ public class StartupController {
 		this.service = service;
 	}
 	
-	@PostMapping("/{founderId}")
-    public ResponseEntity<StartupResponse> createStartup(
-            @PathVariable Long founderId,
-            @RequestBody StartupRequest request) {
+	@PostMapping
+	@PreAuthorize("hasAuthority('ROLE_FOUNDER')")
+	public ResponseEntity<StartupResponse> createStartup(
+	        @RequestBody StartupRequest request,
+	        HttpServletRequest httpRequest) {
 
-        return ResponseEntity.ok(service.createStartup(founderId, request));
-    }
+	    String email = httpRequest.getHeader("X-User");
+
+	    return ResponseEntity.ok(service.createStartup(email, request));
+	}
 
     @GetMapping("/{id}")
     public ResponseEntity<StartupResponse> getStartup(@PathVariable Long id) {
@@ -43,16 +49,26 @@ public class StartupController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_FOUNDER')")
     public ResponseEntity<StartupResponse> update(
             @PathVariable Long id,
-            @RequestBody StartupRequest request) {
+            @RequestBody StartupRequest request,
+            HttpServletRequest httpRequest) {
 
-        return ResponseEntity.ok(service.updateStartupById(id, request));
+        String email = httpRequest.getHeader("X-User");
+
+        return ResponseEntity.ok(service.updateStartupById(id, email, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
-        service.deleteStartupById(id);
+    @PreAuthorize("hasAuthority('ROLE_FOUNDER')")
+    public ResponseEntity<String> delete(
+            @PathVariable Long id,
+            HttpServletRequest httpRequest) {
+
+        String email = httpRequest.getHeader("X-User");
+
+        service.deleteStartupById(id, email);
         return ResponseEntity.ok("Deleted successfully");
     }
 	

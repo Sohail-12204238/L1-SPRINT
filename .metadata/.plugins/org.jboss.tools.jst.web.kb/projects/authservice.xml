@@ -154,11 +154,11 @@
    <libraries>
     <library class="tld">
      <id class="model-object"
-      path="FileSystems/lib-spring-webmvc-6.2.17.jar/meta-inf/spring-form.tld" project="user-service"/>
+      path="FileSystems/lib-spring-webmvc-6.2.17.jar/meta-inf/spring-form.tld" project="team-service"/>
     </library>
     <library class="tld">
      <id class="model-object"
-      path="FileSystems/lib-spring-webmvc-6.2.17.jar/meta-inf/spring.tld" project="user-service"/>
+      path="FileSystems/lib-spring-webmvc-6.2.17.jar/meta-inf/spring.tld" project="team-service"/>
     </library>
    </libraries>
   </path>
@@ -189,11 +189,10 @@
   <path value="C:/Users/DELL/.m2/repository/org/springframework/boot/spring-boot-actuator/3.5.12/spring-boot-actuator-3.5.12.jar"/>
  </paths>
  <validation>
-  <core validator-id="jboss.cdi.core"/>
   <el>
-   <linked-el length="23" name="%0" offset="3370" path="%1"/>
-   <linked-el length="23" name="%2" offset="3370" path="%1"/>
-   <linked-el length="23" name="%3" offset="3370" path="%1"/>
+   <linked-el length="23" name="%0" offset="3775" path="%1"/>
+   <linked-el length="23" name="%2" offset="3775" path="%1"/>
+   <linked-el length="23" name="%3" offset="3775" path="%1"/>
   </el>
  </validation>
  <aliases>

@@ -24,11 +24,14 @@ public class StartupServiceImpl implements StartupService{
 	}
 
 	@Override
-	public StartupResponse createStartup(Long founderId, StartupRequest request) {
-		Startup startup = mapper.toEntity(request);
-		startup.setFounderId(founderId);
-		startup.setCreatedAt(LocalDateTime.now());
-		return mapper.toDTO(repository.save(startup));
+	public StartupResponse createStartup(String founderEmail, StartupRequest request) {
+
+	    Startup startup = mapper.toEntity(request);
+
+	    startup.setFounderEmail(founderEmail);   // ✅ FIXED
+	    startup.setCreatedAt(LocalDateTime.now());
+
+	    return mapper.toDTO(repository.save(startup));
 	}
 
 
@@ -38,16 +41,25 @@ public class StartupServiceImpl implements StartupService{
 	}
 
 	@Override
-	public StartupResponse updateStartupById(Long id,StartupRequest request) {
-		Startup existing = repository.findById(id).orElseThrow(() -> new StartupNotFoundException("Startup Not Found"));
-		existing.setName(request.getName());
-        existing.setDescription(request.getDescription());
-        existing.setIndustry(request.getIndustry());
-        existing.setProblemStatement(request.getProblemStatement());
-        existing.setSolution(request.getSolution());
-        existing.setFundingGoal(request.getFundingGoal());
-        existing.setStage(request.getStage());
-		return mapper.toDTO(existing); 
+	public StartupResponse updateStartupById(Long id, String email, StartupRequest request) {
+
+	    Startup existing = repository.findById(id)
+	            .orElseThrow(() -> new StartupNotFoundException("Startup Not Found"));
+
+	    // 🔒 OWNER VALIDATION
+	    if (!existing.getFounderEmail().equals(email)) {
+	        throw new RuntimeException("You are not allowed to update this startup");
+	    }
+
+	    existing.setName(request.getName());
+	    existing.setDescription(request.getDescription());
+	    existing.setIndustry(request.getIndustry());
+	    existing.setProblemStatement(request.getProblemStatement());
+	    existing.setSolution(request.getSolution());
+	    existing.setFundingGoal(request.getFundingGoal());
+	    existing.setStage(request.getStage());
+
+	    return mapper.toDTO(repository.save(existing)); // ✅ FIXED
 	}
 
 	@Override
@@ -56,9 +68,17 @@ public class StartupServiceImpl implements StartupService{
 	}
 
 	@Override
-	public void deleteStartupById(Long id) {
-		repository.deleteById(id);
-		System.out.println("Deleted Successfully");
+	public void deleteStartupById(Long id, String email) {
+
+	    Startup existing = repository.findById(id)
+	            .orElseThrow(() -> new StartupNotFoundException("Startup Not Found"));
+
+	    // 🔒 OWNER VALIDATION
+	    if (!existing.getFounderEmail().equals(email)) {
+	        throw new RuntimeException("You are not allowed to delete this startup");
+	    }
+
+	    repository.delete(existing);
 	}
 
 }

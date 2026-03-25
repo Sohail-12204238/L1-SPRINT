@@ -1,6 +1,6 @@
 package com.founderlink.userservice.dto;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import lombok.Builder;
 import lombok.Data;
@@ -16,5 +16,5 @@ public class UserResponse {
 	private String experience;
 	private String bio;
 	private String portfolioLinks;
-	private LocalDate createdAt;
+	private LocalDateTime createdAt;
 }

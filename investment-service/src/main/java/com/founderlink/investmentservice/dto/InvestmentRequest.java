@@ -7,6 +7,5 @@ import lombok.Data;
 public class InvestmentRequest {
 
     private Long startupId;
-    private Long investorId;
     private Double amount;
 }

@@ -25,6 +25,7 @@ public class Startup {
     private Long id;
 
     private String name;
+    private String founderEmail;
     private String description;
     private String industry;
 
@@ -34,8 +35,5 @@ public class Startup {
     private Double fundingGoal;
     @Enumerated(EnumType.STRING)
     private StartupStage stage;
-
-    private Long founderId;
-
     private LocalDateTime createdAt;
 }

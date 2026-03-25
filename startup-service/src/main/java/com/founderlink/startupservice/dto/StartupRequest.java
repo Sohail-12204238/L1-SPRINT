@@ -13,5 +13,4 @@ public class StartupRequest {
     private String solution;
     private Double fundingGoal;
     private StartupStage stage;
-    private Long founderId;
 }

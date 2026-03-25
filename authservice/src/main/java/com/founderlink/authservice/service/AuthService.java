@@ -11,6 +11,7 @@ import com.founderlink.authservice.entity.Role;
 import com.founderlink.authservice.entity.User;
 import com.founderlink.authservice.repository.RoleRepository;
 import com.founderlink.authservice.repository.UserRepository;
+import com.founderlink.authservice.security.JwtService;
 
 import lombok.RequiredArgsConstructor;
 

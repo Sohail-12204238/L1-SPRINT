@@ -16,5 +16,5 @@ public class StartupResponse {
     private String solution;
     private Double fundingGoal;
     private StartupStage stage;
-    private Long founderId;
+    private String founderEmail;
 }

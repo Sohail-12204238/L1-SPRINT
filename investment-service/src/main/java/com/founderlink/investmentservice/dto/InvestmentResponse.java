@@ -11,7 +11,7 @@ public class InvestmentResponse {
 
     private Long id;
     private Long startupId;
-    private Long investorId;
+    private String investorEmail;
     private Double amount;
     private InvestmentStatus status;
 }

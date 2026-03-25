@@ -6,9 +6,9 @@ import com.founderlink.startupservice.dto.StartupRequest;
 import com.founderlink.startupservice.dto.StartupResponse;
 
 public interface StartupService {
-	StartupResponse createStartup(Long founderId,StartupRequest request);
+	StartupResponse createStartup(String founderEmail, StartupRequest request);
 	StartupResponse getStartupById(Long id);
-	StartupResponse updateStartupById(Long id,StartupRequest request);
+	StartupResponse updateStartupById(Long id, String email, StartupRequest request);
 	List<StartupResponse> getAllStartups();
-	void deleteStartupById(Long id);
+	void deleteStartupById(Long id, String email);
 }
