@@ -28,10 +28,12 @@ public class StartupServiceImpl implements StartupService{
 
 	    Startup startup = mapper.toEntity(request);
 
-	    startup.setFounderEmail(founderEmail);   // ✅ FIXED
+	    startup.setFounderEmail(founderEmail);
 	    startup.setCreatedAt(LocalDateTime.now());
 
-	    return mapper.toDTO(repository.save(startup));
+	    Startup saved = repository.save(startup);
+
+	    return mapper.toDTO(saved);
 	}
 
 

@@ -26,24 +26,32 @@ public class UserServiceImpl implements UserService{
 	
 	
 	@Override
-	public UserResponse createProfile(String email, UserRequest request) {
-		if (userRepository.findByEmail(email).isPresent()) {
-		    throw new RuntimeException("Profile already exists");
-		}
+	public UserResponse createProfile(String email, String roleHeader, UserRequest request) {
+
+	    if (userRepository.findByEmail(email).isPresent()) {
+	        throw new RuntimeException("Profile already exists");
+	    }
+
 	    User user = userMapper.toEntity(request);
-	    user.setEmail(email); 
+
+	    user.setEmail(email);
 	    user.setCreatedAt(LocalDateTime.now());
+
+	    // 🔥 SET ROLE FROM JWT (NOT FROM REQUEST)
+	    user.setRole(Role.valueOf(roleHeader));
+
 	    User saved = userRepository.save(user);
 
 	    sendEvent(
-	     "USER_CREATED",
-	     saved.getEmail(),
-	     "Your profile has been created successfully",
-	     saved.getId()
-	 );
+	        "USER_CREATED",
+	        saved.getEmail(),
+	        "Your profile has been created successfully",
+	        saved.getId()
+	    );
 
-	 return userMapper.toDTO(saved);
+	    return userMapper.toDTO(saved);
 	}
+	
 	@Override
 	public UserResponse updateProfile(Long id, String email, UserRequest request) {
 

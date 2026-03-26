@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <qualifiedTypeNameHistroy>
-    <fullyQualifiedTypeName name="org.springframework.context.annotation.Bean"/>
-    <fullyQualifiedTypeName name="com.founderlink.authservice.entity.User"/>
-    <fullyQualifiedTypeName name="com.founderlink.authservice.repository.UserRepository"/>
-    <fullyQualifiedTypeName name="com.founderlink.authservice.dto.AuthResponse"/>
-    <fullyQualifiedTypeName name="com.founderlink.authservice.entity.Role"/>
-    <fullyQualifiedTypeName name="java.io.Serializable"/>
-    <fullyQualifiedTypeName name="java.util.Optional"/>
-    <fullyQualifiedTypeName name="org.springframework.cloud.client.discovery.EnableDiscoveryClient"/>
     <fullyQualifiedTypeName name="org.springframework.web.cors.CorsConfiguration"/>
     <fullyQualifiedTypeName name="org.springframework.security.test.context.support.WithMockUser"/>
     <fullyQualifiedTypeName name="jakarta.persistence.Entity"/>
@@ -39,14 +31,10 @@
     <fullyQualifiedTypeName name="jakarta.persistence.EnumType"/>
     <fullyQualifiedTypeName name="com.founderlink.userservice.entity.Role"/>
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.event.NotificationEvent"/>
-    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.GetMapping"/>
-    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.PathVariable"/>
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.dto.StartupResponse"/>
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.feign.StartupClient"/>
-    <fullyQualifiedTypeName name="jakarta.servlet.http.HttpServletRequest"/>
     <fullyQualifiedTypeName name="lombok.Data"/>
     <fullyQualifiedTypeName name="org.springframework.cloud.openfeign.EnableFeignClients"/>
-    <fullyQualifiedTypeName name="org.springframework.cloud.openfeign.FeignClient"/>
     <fullyQualifiedTypeName name="com.founderlink.userservice.exception.GlobalExceptionHandler"/>
     <fullyQualifiedTypeName name="java.lang.Override"/>
     <fullyQualifiedTypeName name="lombok.RequiredArgsConstructor"/>
@@ -55,9 +43,21 @@
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.controller.InvestmentController"/>
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.dto.InvestmentResponse"/>
     <fullyQualifiedTypeName name="com.founderlink.investmentservice.dto.InvestorRequestResponse"/>
-    <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="com.founderlink.startupservice.dto.StartupResponse"/>
     <fullyQualifiedTypeName name="lombok.NoArgsConstructor"/>
     <fullyQualifiedTypeName name="lombok.AllArgsConstructor"/>
     <fullyQualifiedTypeName name="java.util.stream.Collectors"/>
+    <fullyQualifiedTypeName name="io.swagger.v3.oas.models.servers.Server"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="org.springframework.context.annotation.Configuration"/>
+    <fullyQualifiedTypeName name="feign.RequestInterceptor"/>
+    <fullyQualifiedTypeName name="org.springframework.web.context.request.ServletRequestAttributes"/>
+    <fullyQualifiedTypeName name="jakarta.servlet.http.HttpServletRequest"/>
+    <fullyQualifiedTypeName name="org.springframework.web.context.request.RequestContextHolder"/>
+    <fullyQualifiedTypeName name="org.springframework.context.annotation.Bean"/>
+    <fullyQualifiedTypeName name="com.founderlink.investmentservice.config.FeignConfig"/>
+    <fullyQualifiedTypeName name="org.springframework.cloud.openfeign.FeignClient"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.GetMapping"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.PathVariable"/>
+    <fullyQualifiedTypeName name="com.founderlink.teamservice.dto.UserResponse"/>
 </qualifiedTypeNameHistroy>

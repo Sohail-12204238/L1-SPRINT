@@ -38,12 +38,13 @@ public class StartupController {
 	    return ResponseEntity.ok(service.createStartup(email, request));
 	}
 
-    @GetMapping("/{id}")
+	@GetMapping("/{id}")
     public ResponseEntity<StartupResponse> getStartup(@PathVariable Long id) {
         return ResponseEntity.ok(service.getStartupById(id));
     }
 
-    @GetMapping
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/all")
     public ResponseEntity<List<StartupResponse>> getAll() {
         return ResponseEntity.ok(service.getAllStartups());
     }

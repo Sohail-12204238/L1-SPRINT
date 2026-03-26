@@ -10,7 +10,7 @@ public interface TeamService {
 
     TeamResponse join(String userEmail, JoinRequest request);
 
-    List<TeamResponse> getTeamByStartup(Long startupId);
+    List<TeamResponse> getTeamByStartup(Long startupId, String email);
 
     List<TeamResponse> getMyTeams(String email);
 }

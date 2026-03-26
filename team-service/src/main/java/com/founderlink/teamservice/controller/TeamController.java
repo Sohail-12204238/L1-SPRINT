@@ -45,9 +45,12 @@ public class TeamController {
     @GetMapping("/startup/{startupId}")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<TeamResponse>> getTeam(
-            @PathVariable Long startupId) {
+            @PathVariable Long startupId,
+            HttpServletRequest request) {
 
-        return ResponseEntity.ok(service.getTeamByStartup(startupId));
+        String email = request.getHeader("X-User");
+
+        return ResponseEntity.ok(service.getTeamByStartup(startupId, email));
     }
 
     @GetMapping("/my")

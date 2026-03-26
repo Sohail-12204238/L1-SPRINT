@@ -14,7 +14,6 @@ public class UserMapper {
 		user.setExperience(request.getExperience());
 		user.setBio(request.getBio());
 		user.setPortfolioLinks(request.getPortfolioLinks());
-		user.setRole(request.getRole());
 		return user;
 	}
 	

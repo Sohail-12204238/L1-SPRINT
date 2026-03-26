@@ -8,7 +8,7 @@ import com.founderlink.userservice.dto.UserResponse;
 
 public interface UserService {
 	
-	UserResponse createProfile(String email, UserRequest request);
+	UserResponse createProfile(String email, String roleHeader, UserRequest request);
 	UserResponse updateProfile(Long id, String email, UserRequest request);
 	UserResponse viewProfile(Long id);
 	List<UserResponse> getInvestors();

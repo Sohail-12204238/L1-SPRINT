@@ -8,6 +8,10 @@ import org.springframework.stereotype.Service;
 import com.capgemini.notification_service.dto.NotificationEvent;
 import com.capgemini.notification_service.entity.Notification;
 import com.capgemini.notification_service.repository.NotificationRepository;
+import com.capgemini.notification_service.service.EmailService;
+
+import lombok.RequiredArgsConstructor;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class NotificationConsumer {
 
     private final NotificationRepository repository;
+    private final EmailService emailService;   
 
     @RabbitListener(queues = "notification.queue")
     public void consume(NotificationEvent event) {
@@ -31,6 +36,13 @@ public class NotificationConsumer {
                 .build();
 
         repository.save(notification);
-        System.out.println("Received event: " + event);
+
+        emailService.sendEmail(
+                event.getEmail(),
+                "FounderLink Notification: " + event.getType(),
+                event.getMessage()
+        );
+
+        System.out.println("✅ Notification processed: " + event);
     }
 }

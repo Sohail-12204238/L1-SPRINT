@@ -35,8 +35,9 @@ public class UserController {
 	        HttpServletRequest httpRequest) {
 
 	    String email = httpRequest.getHeader("X-User");
+	    String role = httpRequest.getHeader("X-Role");
 
-	    return ResponseEntity.ok(userService.createProfile(email, request));
+	    return ResponseEntity.ok(userService.createProfile(email, role, request));
 	}
 	
 	@PutMapping("/{id}")
@@ -58,13 +59,13 @@ public class UserController {
 	}
 	
 	@GetMapping("/investors")
-	@PreAuthorize("hasAuthority('ROLE_FOUNDER')")
+	@PreAuthorize("hasAuthority('ROLE_FOUNDER') or hasAuthority('ROLE_INVESTOR')")
 	public ResponseEntity<List<UserResponse>> getInvestors() {
 	    return ResponseEntity.ok(userService.getInvestors());
 	}
 	
 	@GetMapping("/email/{email}")
-	@PreAuthorize("isAuthenticated()")
+	@PreAuthorize("hasAuthority('ROLE_FOUNDER') or hasAuthority('ROLE_INVESTOR')")
 	public ResponseEntity<UserResponse> getByEmail(@PathVariable String email) {
 	    return ResponseEntity.ok(userService.getByEmail(email));
 	}

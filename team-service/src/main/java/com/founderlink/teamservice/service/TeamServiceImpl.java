@@ -28,11 +28,15 @@ public class TeamServiceImpl implements TeamService {
     @Override
     public TeamResponse invite(String founderEmail, InviteRequest request) {
 
-        String actualFounder = startupClient
-                .getStartup(request.getStartupId())
-                .getFounderEmail();
+        // 🔒 Validate startup + owner
+        StartupResponse startup;
+        try {
+            startup = startupClient.getStartup(request.getStartupId());
+        } catch (Exception e) {
+            throw new ResourceNotFoundException("Startup not found");
+        }
 
-        if (!actualFounder.equals(founderEmail)) {
+        if (!startup.getFounderEmail().equals(founderEmail)) {
             throw new UnauthorizedException("Not your startup");
         }
 
@@ -40,7 +44,7 @@ public class TeamServiceImpl implements TeamService {
                 request.getStartupId(),
                 request.getUserEmail()).isPresent()) {
 
-            throw new BadRequestException("User already invited or in team");
+            throw new BadRequestException("User already part of team");
         }
 
         Team team = mapper.toEntity(request, founderEmail);
@@ -66,6 +70,10 @@ public class TeamServiceImpl implements TeamService {
                 userEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Invitation not found"));
 
+        if (team.getStatus() == TeamStatus.ACCEPTED) {
+            throw new BadRequestException("Already joined");
+        }
+
         if (team.getStatus() != TeamStatus.INVITED) {
             throw new BadRequestException("Invalid invitation");
         }
@@ -75,6 +83,7 @@ public class TeamServiceImpl implements TeamService {
 
         Team saved = repository.save(team);
 
+        // 🔔 Notify founder
         sendEvent(
                 "TEAM_JOINED",
                 team.getFounderEmail(),
@@ -86,7 +95,25 @@ public class TeamServiceImpl implements TeamService {
     }
 
     @Override
-    public List<TeamResponse> getTeamByStartup(Long startupId) {
+    public List<TeamResponse> getTeamByStartup(Long startupId, String email) {
+
+        StartupResponse startup;
+        try {
+            startup = startupClient.getStartup(startupId);
+        } catch (Exception e) {
+            throw new ResourceNotFoundException("Startup not found");
+        }
+
+        String founder = startup.getFounderEmail();
+
+        boolean isMember = repository
+                .findByStartupIdAndUserEmail(startupId, email)
+                .isPresent();
+
+        if (!founder.equals(email) && !isMember) {
+            throw new UnauthorizedException("Not allowed to view team");
+        }
+
         return repository.findByStartupId(startupId)
                 .stream()
                 .map(mapper::toDTO)

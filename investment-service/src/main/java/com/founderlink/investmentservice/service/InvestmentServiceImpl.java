@@ -41,28 +41,21 @@ public class InvestmentServiceImpl implements InvestmentService {
 
         Investment saved = repository.save(investment);
 
+        // 🔥 SAFE FEIGN CALL
         try {
-            String founderEmail = null;
+            String founderEmail = startupClient
+                    .getStartup(request.getStartupId())
+                    .getFounderEmail();
 
-            try {
-                founderEmail = startupClient
-                        .getStartup(request.getStartupId())
-                        .getFounderEmail();
-            } catch (Exception e) {
-                System.out.println("Feign failed: " + e.getMessage());
-            }
-
-            if (founderEmail != null) {
-                sendEvent(
-                        "INVESTMENT_CREATED",
-                        founderEmail,
-                        "New investment of ₹" + request.getAmount(),
-                        saved.getId()
-                );
-            }
+            sendEvent(
+                    "INVESTMENT_CREATED",
+                    founderEmail,
+                    "New investment of ₹" + request.getAmount(),
+                    saved.getId()
+            );
 
         } catch (Exception e) {
-            System.out.println("Notification failed: " + e.getMessage());
+            System.out.println("Feign/Notification failed: " + e.getMessage());
         }
 
         return mapper.toDTO(saved);
@@ -78,6 +71,20 @@ public class InvestmentServiceImpl implements InvestmentService {
 
     @Override
     public List<InvestmentResponse> getByStartupWithOwnerCheck(Long startupId, String founderEmail) {
+
+        try {
+            String actualFounder = startupClient
+                    .getStartup(startupId)
+                    .getFounderEmail();
+
+            if (!actualFounder.equals(founderEmail)) {
+                throw new RuntimeException("Unauthorized");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Startup verification failed");
+        }
+
         return repository.findByStartupId(startupId)
                 .stream()
                 .map(mapper::toDTO)
@@ -88,7 +95,21 @@ public class InvestmentServiceImpl implements InvestmentService {
     public InvestmentResponse approveInvestment(Long id, String founderEmail) {
 
         Investment investment = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not found"));
+                .orElseThrow(() -> new RuntimeException("Investment not found"));
+
+        // 🔥 OWNER VALIDATION
+        try {
+            String actualFounder = startupClient
+                    .getStartup(investment.getStartupId())
+                    .getFounderEmail();
+
+            if (!actualFounder.equals(founderEmail)) {
+                throw new RuntimeException("Unauthorized");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Startup verification failed");
+        }
 
         if (investment.getStatus() != InvestmentStatus.PENDING) {
             throw new RuntimeException("Already processed");
@@ -115,7 +136,21 @@ public class InvestmentServiceImpl implements InvestmentService {
     public InvestmentResponse rejectInvestment(Long id, String founderEmail) {
 
         Investment investment = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not found"));
+                .orElseThrow(() -> new RuntimeException("Investment not found"));
+
+        // 🔥 OWNER VALIDATION
+        try {
+            String actualFounder = startupClient
+                    .getStartup(investment.getStartupId())
+                    .getFounderEmail();
+
+            if (!actualFounder.equals(founderEmail)) {
+                throw new RuntimeException("Unauthorized");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Startup verification failed");
+        }
 
         if (investment.getStatus() != InvestmentStatus.PENDING) {
             throw new RuntimeException("Already processed");
@@ -185,7 +220,7 @@ public class InvestmentServiceImpl implements InvestmentService {
     public InvestorRequestResponse respond(Long id, String investorEmail, boolean accept) {
 
         InvestorRequest request = requestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not found"));
+                .orElseThrow(() -> new RuntimeException("Request not found"));
 
         if (!request.getInvestorEmail().equals(investorEmail)) {
             throw new RuntimeException("Unauthorized");
@@ -193,6 +228,19 @@ public class InvestmentServiceImpl implements InvestmentService {
 
         request.setStatus(accept ? RequestStatus.ACCEPTED : RequestStatus.REJECTED);
         InvestorRequest saved = requestRepository.save(request);
+
+        // 🔥 CREATE INVESTMENT IF ACCEPTED
+        if (accept) {
+            Investment investment = Investment.builder()
+                    .startupId(request.getStartupId())
+                    .investorEmail(investorEmail)
+                    .amount(request.getProposedAmount())
+                    .status(InvestmentStatus.PENDING)
+                    .createdAt(LocalDateTime.now())
+                    .build();
+
+            repository.save(investment);
+        }
 
         try {
             sendEvent(

@@ -24,10 +24,14 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
 
         String path = exchange.getRequest().getURI().getPath();
 
-        // Allow auth endpoints
-        if (path.startsWith("/auth")) {
-            return chain.filter(exchange);
-        }
+        if (
+        	    path.startsWith("/auth") ||
+        	    path.startsWith("/v3/api-docs") ||
+        	    path.startsWith("/swagger-ui") ||
+        	    path.contains("swagger")
+        	) {
+        	    return chain.filter(exchange);
+        	}
 
         String authHeader = exchange.getRequest()
                 .getHeaders()
