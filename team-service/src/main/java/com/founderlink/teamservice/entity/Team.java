@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.*;
 
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -18,12 +19,15 @@ public class Team {
 
     private Long startupId;
 
-    private String userEmail;   
+    private String founderEmail;
 
-    private String role;        
+    private String userEmail;
 
     @Enumerated(EnumType.STRING)
-    private TeamStatus status;  
+    private TeamRole role;
+
+    @Enumerated(EnumType.STRING)
+    private TeamStatus status;
 
     private LocalDateTime joinedAt;
 }

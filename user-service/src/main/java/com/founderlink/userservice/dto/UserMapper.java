@@ -27,7 +27,7 @@ public class UserMapper {
 		response.setExperience(user.getExperience());
 		response.setBio(user.getBio());
 		response.setPortfolioLinks(user.getPortfolioLinks());
-		response.setCreatedAt(user.getCreatedAt().now());
+		response.setCreatedAt(user.getCreatedAt());
 		return response;
 	}
 	

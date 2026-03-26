@@ -5,14 +5,19 @@ import java.time.LocalDateTime;
 
 import com.founderlink.investmentservice.entity.RequestStatus;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
 @Data
+@AllArgsConstructor
 @Builder
 public class InvestorRequestResponse {
 
-    private Long id;
+    public InvestorRequestResponse() {
+	}
+
+	private Long id;
 
     private Long startupId;
 

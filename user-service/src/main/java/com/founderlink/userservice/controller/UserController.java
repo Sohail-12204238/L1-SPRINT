@@ -62,4 +62,10 @@ public class UserController {
 	public ResponseEntity<List<UserResponse>> getInvestors() {
 	    return ResponseEntity.ok(userService.getInvestors());
 	}
+	
+	@GetMapping("/email/{email}")
+	@PreAuthorize("isAuthenticated()")
+	public ResponseEntity<UserResponse> getByEmail(@PathVariable String email) {
+	    return ResponseEntity.ok(userService.getByEmail(email));
+	}
 }

@@ -1,8 +1,9 @@
 eclipse.preferences.version=1
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.actuator=7
-org.springframework.ide.eclipse.boot.wizard.PopularityTracker.amqp=3
+org.springframework.ide.eclipse.boot.wizard.PopularityTracker.amqp=5
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.cloud-config-client=6
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.cloud-eureka=7
+org.springframework.ide.eclipse.boot.wizard.PopularityTracker.cloud-feign=1
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.cloud-resilience4j=2
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.data-jpa=7
 org.springframework.ide.eclipse.boot.wizard.PopularityTracker.lombok=9

@@ -12,5 +12,5 @@ public interface UserService {
 	UserResponse updateProfile(Long id, String email, UserRequest request);
 	UserResponse viewProfile(Long id);
 	List<UserResponse> getInvestors();
-	
+	UserResponse getByEmail(String email);
 }

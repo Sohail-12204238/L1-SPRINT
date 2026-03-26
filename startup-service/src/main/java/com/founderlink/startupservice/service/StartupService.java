@@ -11,4 +11,5 @@ public interface StartupService {
 	StartupResponse updateStartupById(Long id, String email, StartupRequest request);
 	List<StartupResponse> getAllStartups();
 	void deleteStartupById(Long id, String email);
+	List<StartupResponse> getStartupsByFounder(String founderEmail);
 }

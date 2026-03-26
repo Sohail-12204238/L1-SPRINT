@@ -3,11 +3,15 @@ package com.founderlink.teamservice.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 
+import com.founderlink.teamservice.config.RabbitMQConstants;
 import com.founderlink.teamservice.dto.*;
-import com.founderlink.teamservice.entity.Team;
-import com.founderlink.teamservice.entity.TeamStatus;
+import com.founderlink.teamservice.entity.*;
+import com.founderlink.teamservice.event.NotificationEvent;
+import com.founderlink.teamservice.exception.*;
+import com.founderlink.teamservice.feign.StartupClient;
 import com.founderlink.teamservice.repository.TeamRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -18,23 +22,40 @@ public class TeamServiceImpl implements TeamService {
 
     private final TeamRepository repository;
     private final TeamMapper mapper;
+    private final StartupClient startupClient;
+    private final RabbitTemplate rabbitTemplate;
 
     @Override
     public TeamResponse invite(String founderEmail, InviteRequest request) {
+
+        String actualFounder = startupClient
+                .getStartup(request.getStartupId())
+                .getFounderEmail();
+
+        if (!actualFounder.equals(founderEmail)) {
+            throw new UnauthorizedException("Not your startup");
+        }
 
         if (repository.findByStartupIdAndUserEmail(
                 request.getStartupId(),
                 request.getUserEmail()).isPresent()) {
 
-            throw new RuntimeException("User already invited or part of team");
+            throw new BadRequestException("User already invited or in team");
         }
 
-        Team team = mapper.toEntity(request);
-
+        Team team = mapper.toEntity(request, founderEmail);
         team.setStatus(TeamStatus.INVITED);
-        team.setJoinedAt(null); // not joined yet
 
-        return mapper.toDTO(repository.save(team));
+        Team saved = repository.save(team);
+
+        sendEvent(
+                "TEAM_INVITE_SENT",
+                request.getUserEmail(),
+                "You have been invited to join a startup",
+                saved.getId()
+        );
+
+        return mapper.toDTO(saved);
     }
 
     @Override
@@ -43,21 +64,29 @@ public class TeamServiceImpl implements TeamService {
         Team team = repository.findByStartupIdAndUserEmail(
                 request.getStartupId(),
                 userEmail)
-                .orElseThrow(() -> new RuntimeException("Invitation not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Invitation not found"));
 
-        if (team.getStatus() == TeamStatus.ACCEPTED) {
-            throw new RuntimeException("Already part of team");
+        if (team.getStatus() != TeamStatus.INVITED) {
+            throw new BadRequestException("Invalid invitation");
         }
 
         team.setStatus(TeamStatus.ACCEPTED);
         team.setJoinedAt(LocalDateTime.now());
 
-        return mapper.toDTO(repository.save(team));
+        Team saved = repository.save(team);
+
+        sendEvent(
+                "TEAM_JOINED",
+                team.getFounderEmail(),
+                "A user joined your startup team",
+                saved.getId()
+        );
+
+        return mapper.toDTO(saved);
     }
 
     @Override
     public List<TeamResponse> getTeamByStartup(Long startupId) {
-
         return repository.findByStartupId(startupId)
                 .stream()
                 .map(mapper::toDTO)
@@ -66,10 +95,24 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     public List<TeamResponse> getMyTeams(String email) {
-
         return repository.findByUserEmail(email)
                 .stream()
                 .map(mapper::toDTO)
                 .toList();
+    }
+
+    private void sendEvent(String type, String email, String message, Long id) {
+
+        try {
+            NotificationEvent event = new NotificationEvent(type, email, message, id);
+
+            rabbitTemplate.convertAndSend(
+                    RabbitMQConstants.EXCHANGE,
+                    RabbitMQConstants.ROUTING_KEY,
+                    event
+            );
+        } catch (Exception e) {
+            System.out.println("Notification failed: " + e.getMessage());
+        }
     }
 }

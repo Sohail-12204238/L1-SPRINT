@@ -80,5 +80,11 @@ public class StartupServiceImpl implements StartupService{
 
 	    repository.delete(existing);
 	}
+	
+	@Override
+    public List<StartupResponse> getStartupsByFounder(String founderEmail) {
 
+        List<Startup> startups = repository.findByFounderEmail(founderEmail);
+        return startups.stream().map(mapper::toDTO).collect(Collectors.toList());
+    }
 }

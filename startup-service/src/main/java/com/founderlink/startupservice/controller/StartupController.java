@@ -71,5 +71,12 @@ public class StartupController {
         service.deleteStartupById(id, email);
         return ResponseEntity.ok("Deleted successfully");
     }
+    
+    @GetMapping("/my")
+    @PreAuthorize("hasAuthority('ROLE_FOUNDER')")
+    public ResponseEntity<List<StartupResponse>> getMyStartups(HttpServletRequest request) {
+        String email = request.getHeader("X-User");
+        return ResponseEntity.ok(service.getStartupsByFounder(email));
+    }
 	
 }
