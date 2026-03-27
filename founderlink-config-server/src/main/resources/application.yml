@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: config-server
+    name: CONFIG-SERVER
 
   cloud:
     config:
@@ -11,3 +11,4 @@ spring:
         git:
           uri: https://github.com/Sohail-12204238/L1-SPRINT-CONFIG
           clone-on-start: true
+          

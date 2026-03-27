@@ -1,10 +1,10 @@
-#Thu Mar 26 13:45:06 IST 2026
+#Fri Mar 27 11:19:19 IST 2026
 a=browser
-c=6
+c=3
 cl=Chrome_146
 cmp=central
 ct=central
-d=1774512906875
+d=1774590559662
 l=Specifies which browser was used for JBoss Tools Central
 s=0
 v=2.3.200
